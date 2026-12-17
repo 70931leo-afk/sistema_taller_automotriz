@@ -1,0 +1,129 @@
+:root {
+    --negro: #0b0b0d;
+    --panel: #151518;
+    --borde: #2a2a30;
+    --rojo: #b3122b;
+    --rojo-claro: #d9243f;
+    --texto: #ecebe8;
+    --apagado: #8e8e96;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: var(--negro);
+    color: var(--texto);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.5;
+}
+
+/* ---------- Barra de navegación ---------- */
+.barra {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    padding: 16px 40px;
+    background: #000;
+    border-bottom: 2px solid var(--rojo);
+}
+.marca {
+    font-family: Georgia, serif; font-size: 1.5rem;
+    letter-spacing: 4px; color: var(--texto); text-decoration: none;
+}
+.marca span { color: var(--rojo-claro); }
+.menu a {
+    color: var(--apagado); text-decoration: none; margin-left: 22px;
+    font-size: .85rem; letter-spacing: 2px; text-transform: uppercase;
+    padding-bottom: 6px; border-bottom: 2px solid transparent;
+}
+.menu a:hover, .menu a.activo { color: var(--texto); border-bottom-color: var(--rojo); }
+
+/* ---------- Contenedor y títulos ---------- */
+.contenedor { max-width: 1100px; margin: 36px auto; padding: 0 24px; }
+h1 { font-family: Georgia, serif; font-weight: normal; font-size: 2rem; letter-spacing: 1px; }
+h1::after { content: ""; display: block; width: 60px; height: 3px; background: var(--rojo); margin: 10px 0 28px; }
+h2 { font-family: Georgia, serif; font-weight: normal; font-size: 1.3rem; margin: 30px 0 14px; }
+
+/* ---------- Tarjetas ---------- */
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 18px; }
+.tarjeta {
+    background: var(--panel); border: 1px solid var(--borde);
+    border-left: 4px solid var(--rojo); padding: 20px 22px; border-radius: 4px;
+}
+.tarjeta .numero { font-family: Georgia, serif; font-size: 2rem; }
+.tarjeta .etiqueta { color: var(--apagado); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; }
+
+/* ---------- Tablas ---------- */
+table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--borde); }
+th { text-align: left; padding: 12px 14px; font-size: .75rem; letter-spacing: 2px;
+     text-transform: uppercase; color: var(--apagado); background: #0f0f12; border-bottom: 2px solid var(--rojo); }
+td { padding: 12px 14px; border-bottom: 1px solid var(--borde); font-size: .92rem; }
+tr:hover td { background: #1b1b20; }
+.tabla-scroll { overflow-x: auto; }
+
+/* ---------- Formularios ---------- */
+.formulario { background: var(--panel); border: 1px solid var(--borde); padding: 26px; border-radius: 4px; }
+.fila { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+label { display: block; font-size: .75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--apagado); margin-bottom: 6px; }
+input, select, textarea {
+    width: 100%; padding: 11px 12px; background: #0b0b0d; color: var(--texto);
+    border: 1px solid var(--borde); border-radius: 3px; font-size: .95rem;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--rojo-claro); }
+
+/* ---------- Botones ---------- */
+.boton, button {
+    display: inline-block; padding: 11px 22px; background: var(--rojo); color: #fff;
+    border: none; border-radius: 3px; cursor: pointer; text-decoration: none;
+    font-size: .8rem; letter-spacing: 2px; text-transform: uppercase;
+}
+.boton:hover, button:hover { background: var(--rojo-claro); }
+.boton-oscuro { background: transparent; border: 1px solid var(--borde); color: var(--texto); }
+.boton-oscuro:hover { background: #1b1b20; border-color: var(--rojo); }
+.boton-chico { padding: 6px 12px; font-size: .7rem; }
+
+/* ---------- Mensajes ---------- */
+.alerta { padding: 14px 18px; border-radius: 3px; margin-bottom: 20px; border-left: 4px solid; }
+.alerta-ok    { background: #12201a; border-color: #2f9e6a; color: #9fe0c0; }
+.alerta-error { background: #2a1015; border-color: var(--rojo-claro); color: #ffb3bf; }
+
+/* ---------- Etiquetas de estado ---------- */
+.estado { padding: 3px 10px; border-radius: 12px; font-size: .72rem; letter-spacing: 1px; text-transform: uppercase; border: 1px solid; }
+.estado-registrada     { color: #c9c9d1; border-color: #55555e; }
+.estado-en-evaluacion  { color: #f0c060; border-color: #8a6a22; }
+.estado-en-reparacion  { color: #ff8a8a; border-color: var(--rojo); }
+.estado-terminada      { color: #8fd0ff; border-color: #2c6c99; }
+.estado-facturada      { color: #9fe0c0; border-color: #2f9e6a; }
+
+/* ---------- Pie ---------- */
+.pie { text-align: center; color: var(--apagado); font-size: .75rem; letter-spacing: 2px;
+       padding: 30px; margin-top: 40px; border-top: 1px solid var(--borde); }
+.acciones { white-space: nowrap; }
+.acciones form { display: inline; }
+.casilla { display: flex; align-items: center; gap: 8px; text-transform: none;
+           letter-spacing: 0; font-size: .95rem; color: var(--texto); margin-top: 28px; }
+.casilla input { width: auto; }
+.ayudantes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 4px 16px; }
+.ayudantes .casilla { margin-top: 6px; }
+.nota { color: var(--apagado); font-size: .85rem; margin: 8px 0 14px; }
+.ficha { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 8px; }
+.ficha .bloque { background: var(--panel); border: 1px solid var(--borde); border-top: 3px solid var(--rojo); padding: 18px 20px; border-radius: 4px; }
+.ficha .bloque h3 { font-family: Georgia, serif; font-weight: normal; font-size: 1rem; margin-bottom: 10px; }
+.ficha .bloque p { color: var(--apagado); font-size: .9rem; }
+.ficha .bloque p strong { color: var(--texto); font-weight: normal; }
+.totales { max-width: 340px; margin: 18px 0 0 auto; background: var(--panel); border: 1px solid var(--borde); padding: 14px 18px; }
+.totales div { display: flex; justify-content: space-between; padding: 5px 0; color: var(--apagado); }
+.totales .gran { border-top: 1px solid var(--rojo); margin-top: 6px; padding-top: 10px; color: var(--texto); font-family: Georgia, serif; font-size: 1.2rem; }
+.en-linea { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.en-linea > div { flex: 1; min-width: 180px; }
+.filtros { margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+.factura-hoja { background: var(--panel); border: 1px solid var(--borde); border-top: 4px solid var(--rojo); padding: 30px; border-radius: 4px; }
+.factura-cab { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding-bottom: 18px; margin-bottom: 22px; border-bottom: 1px solid var(--borde); }
+.marca-f { font-family: Georgia, serif; font-size: 1.5rem; letter-spacing: 4px; }
+
+@media print {
+    body { background: #fff; color: #000; }
+    .barra, .pie, .no-imprimir, .alerta { display: none !important; }
+    .contenedor { max-width: 100%; margin: 0; padding: 0; }
+    .factura-hoja, .ficha .bloque, table, .totales { background: #fff; color: #000; border-color: #999; }
+    th { background: #eee; color: #000; }
+    td, h2, h3, .totales div, .ficha .bloque p, .ficha .bloque p strong, .nota { color: #000; }
+    tr:hover td { background: #fff; }
+}
